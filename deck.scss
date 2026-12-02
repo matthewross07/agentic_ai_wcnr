@@ -98,6 +98,26 @@ $presentation-heading-font-weight: 600;
   .band.b3 { width: 76%; background: #426C47; color: #fff; }
   .band.b4 { width: 64%; background: $deep; color: $paper; }
 
+  // ── Scales out of balance ──
+  .scales { position: relative; }
+  .scales svg { position: absolute; left: 0; top: 0; width: 1664px; height: 640px; overflow: visible; }
+  .scales svg line { stroke: $forest; stroke-width: 10; stroke-linecap: round; }
+  .scales svg .string { stroke-width: 4; }
+  .scales svg rect, .scales svg circle { fill: $forest; }
+  .scales .pan { position: absolute; width: 620px; border-radius: 22px; padding: 34px 40px 36px; display: flex; flex-direction: column; }
+  .scales .pan.heavy { left: 0; top: 240px; background: $forest; color: $paper; }
+  .scales .pan.light { right: 0; top: 120px; background: $paper2; color: $ink; }
+  .scales .pan .k { font: 600 24px/1 $text; letter-spacing: .14em; text-transform: uppercase; }
+  .scales .pan.heavy .k { color: $gold; }
+  .scales .pan.light .k { color: $forest; }
+  .scales .pan b { font: 600 84px/1 $display; letter-spacing: -0.02em; margin: 14px 0 8px; }
+  .scales .pan.light b { font-size: 64px; margin-bottom: 0; }
+  .scales .pan .s { font-size: 30px; color: #DCE6DD; }
+  .scales .pan .items { font-size: 28px; line-height: 1.4; margin-top: 22px; padding-top: 20px; border-top: 2px solid rgba(255, 255, 255, .22); }
+  .scales .pan.light .items { border-top-color: rgba(21, 37, 27, .15); color: $muted; }
+  .scales + .lead { margin-top: 24px; }
+  .scales + .lead p { font-size: 34px; white-space: nowrap; }
+
   // ── Slop versus its inverse ──
   .versus { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
   .side { border-radius: 22px; padding: 44px 52px; display: flex; flex-direction: column; }
