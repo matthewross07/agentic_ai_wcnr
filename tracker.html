@@ -1,0 +1,98 @@
+<!-- Section tracker bar and small slide behaviors for the Agentic-AI for WCNR deck.
+     Included by index.qmd (include-after-body). Each "# Heading" in the .qmd becomes one tracker entry. -->
+<script>
+(function () {
+  function init() {
+    var R = window.Reveal;
+    var root = R.getRevealElement();
+
+    var bar = document.createElement('div');
+    bar.className = 'wbar';
+    bar.innerHTML = '<span class="deck"></span><nav class="track" aria-label="Sections"></nav>' +
+      '<span class="pager"><button class="prev" aria-label="Previous slide">‹</button>' +
+      '<span class="count"></span><button class="next" aria-label="Next slide">›</button></span>';
+    root.appendChild(bar);
+    bar.querySelector('.deck').textContent = document.title;
+    bar.querySelector('.prev').addEventListener('click', function () { R.prev(); });
+    bar.querySelector('.next').addEventListener('click', function () { R.next(); });
+
+    /* One entry per section: a top-level slide (or stack) that starts with a "# Heading". */
+    var secs = [];
+    var n = 0;
+    Array.prototype.forEach.call(root.querySelectorAll('.slides > section'), function (top, h) {
+      var first = top.querySelector(':scope > section') || top;
+      if (!first.classList.contains('title-slide') || first.classList.contains('untracked')) return;
+      var label = first.getAttribute('data-track') || first.getAttribute('track');
+      var extra = !!label;
+      if (!label) { var h1 = first.querySelector('h1'); label = h1 ? h1.textContent.trim() : 'Section'; }
+      var b = document.createElement('button');
+      b.className = 'trk' + (extra ? ' extra' : '');
+      b.innerHTML = (extra ? '' : '<span class="n">' + (++n) + '</span>') + '<span class="t"></span><span class="prog"><i></i></span>';
+      b.querySelector('.t').textContent = label;
+      b.addEventListener('click', function () { R.slide(h, 0); });
+      bar.querySelector('.track').appendChild(b);
+      secs.push({ h: h, top: top, btn: b });
+    });
+
+    function update() {
+      var idx = R.getIndices();
+      var cur = R.getCurrentSlide();
+      secs.forEach(function (s) {
+        var on = s.h === idx.h, done = s.h < idx.h;
+        var count = s.top.querySelectorAll(':scope > section').length || 1;
+        s.btn.classList.toggle('on', on);
+        s.btn.classList.toggle('done', done);
+        s.btn.querySelector('i').style.width = ((on ? ((idx.v || 0) + 1) / count : (done ? 1 : 0)) * 100) + '%';
+        if (on) s.btn.setAttribute('aria-current', 'true'); else s.btn.removeAttribute('aria-current');
+      });
+      bar.querySelector('.count').textContent = (R.getSlidePastCount() + 1) + ' / ' + R.getTotalSlides();
+      document.body.classList.toggle('is-bleed', !!cur && cur.classList.contains('bleed'));
+      root.style.setProperty('--k', R.getScale());
+      /* Take keyboard focus back from a live page so the arrow keys work again. */
+      if (document.activeElement && document.activeElement.tagName === 'IFRAME') { document.activeElement.blur(); window.focus(); }
+    }
+    R.on('slidechanged', update);
+    R.on('resize', update);
+    update();
+
+    /* On the film slide, Space plays and pauses instead of advancing. */
+    R.configure({ keyboard: { 32: function () {
+      var v = R.getCurrentSlide().querySelector('video');
+      if (v) { if (v.paused) v.play(); else v.pause(); } else { R.next(); }
+    } } });
+    root.querySelectorAll('.bleed video').forEach(function (v) {
+      var s = v.closest('section');
+      v.addEventListener('play', function () { s.classList.add('playing'); });
+      v.addEventListener('pause', function () { s.classList.remove('playing'); });
+    });
+
+    /* Tabs on an embed slide switch the page it shows. */
+    root.querySelectorAll('.tabs').forEach(function (tabs) {
+      var slide = tabs.closest('section');
+      tabs.addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        tabs.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        var f = slide.querySelector('iframe');
+        f.setAttribute('data-src', b.dataset.url);
+        f.src = b.dataset.url;
+        var open = slide.querySelector('a.open');
+        if (open) open.href = b.dataset.url;
+      });
+    });
+
+    /* A screenshot that is not there yet shows its placeholder instead. */
+    root.querySelectorAll('.shot img').forEach(function (img) {
+      function missing() { img.closest('.shot').classList.add('missing'); }
+      img.addEventListener('error', missing);
+      if (img.complete && !img.naturalWidth) missing();
+    });
+  }
+
+  function boot() {
+    if (!window.Reveal) { setTimeout(boot, 50); return; }
+    if (Reveal.isReady()) init(); else Reveal.on('ready', init);
+  }
+  boot();
+})();
+</script>

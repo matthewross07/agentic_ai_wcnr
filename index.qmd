@@ -1,0 +1,577 @@
+---
+# HOW THIS DECK WORKS
+# - Render with:  quarto render index.qmd   (or quarto preview index.qmd)
+# - Each "# Heading" starts a section. Sections appear in the tracker bar at the bottom,
+# which highlights the current one. Add {.untracked} to keep a "#" slide out of the bar.
+# - Each "## Heading" is a slide inside the current section. Do not use "###": pandoc
+#   would turn it into a nested slide. Card titles are written as [Title]{.h} instead.
+# - Screenshots: save a file at the path a placeholder names and it appears on its own.
+# - Look and layout live in deck.scss; the tracker bar lives in tracker.html.
+pagetitle: "Agentic-AI for WCNR"
+lang: en
+format:
+  revealjs:
+    theme: [default, deck.scss]
+    width: 1920
+    height: 1080
+    margin: 0
+    min-scale: 0.1
+    max-scale: 3
+    center: false
+    center-title-slide: false
+    controls: false
+    progress: false
+    slide-number: false
+    menu: false
+    hash: true
+    transition: none
+    background-transition: none
+    auto-stretch: false
+    navigation-mode: linear
+    link-external-newwindow: true
+    link-external-icon: false
+    embed-resources: false
+    include-after-body: tracker.html
+---
+
+## {.title background-color="#0E2A1A"}
+
+::: {.eyebrow}
+Warner College of Natural Resources · Unit heads · December 2, 2026
+:::
+
+::: {.deck-title}
+Agentic-AI<br>for WCNR
+:::
+
+::: {.sub}
+From what is now possible, to what we can do here.
+:::
+
+::: {.byline}
+Matt Ross · Ecosystem Science and Sustainability · Provost’s AI Working Group
+:::
+
+::: {.disclose}
+[AI disclosure]{.k} I built this deck with Claude (Anthropic’s Fable 5.2, in Claude Code). It researched CSU policy, gathered quotes and links, and drafted the slides from my outline. I direct it, check it, and own what is here.
+:::
+
+## How this deck was made
+
+:::: {.cards .c3 .grow}
+::: {.card}
+[What the AI did]{.h}
+
+Read CSU’s policy pages and summarized them with links. Collected quotes and resources, each tied to a source. Wrote the slides and the code behind them.
+:::
+
+::: {.card}
+[What I did]{.h}
+
+Set the argument and the order. Chose the demos. The final check on every claim is mine.
+:::
+
+::: {.card}
+[Dead ends and overrides]{.h}
+
+This is the third format. A hosted slide tool could not hold live sites or the film. A hand-built web page could, but I asked for Quarto so it is easier to share.
+:::
+::::
+
+## Broad to narrow
+
+:::: {.funnel .grow}
+::: {.band .b1}
+[1]{.n} **Philosophy** [What I take to be true about AI and our work]{.d}
+:::
+
+::: {.band .b2}
+[2]{.n} **Demos** [What one person can now build]{.d}
+:::
+
+::: {.band .b3}
+[3]{.n} **AI use at CSU** [What policy allows, with which data]{.d}
+:::
+
+::: {.band .b4}
+[4]{.n} **Next steps** [How I can help]{.d}
+:::
+::::
+
+# Philosophy {.opener .quote background-color="#0E2A1A"}
+
+::: {.big-n}
+1
+:::
+
+> “AI without validation is too unreliable to be of use in any serious application.”
+
+::: {.cite}
+Terence Tao, in [Quanta Magazine](https://www.quantamagazine.org/the-ai-revolution-in-math-has-arrived-20260410/), April 2026
+:::
+
+::: {.echo}
+- **Steven Strogatz:** AI is now superhuman at solving problems, and still behind us at asking good questions. [On Point, Oct 2026](https://www.wbur.org/onpoint/2026/10/13/ai-steamrolling-math-solve)
+- **Grant Sanderson:** teaching holds up because it is relational: who you learn from matters. [Dwarkesh Podcast, June 2026](https://www.dwarkesh.com/p/grant-sanderson-2)
+:::
+
+::: {.source}
+The Tao line is quoted. The other two are my paraphrases; follow the links for their words.
+:::
+
+## Four things I take as given
+
+:::: {.cards .c2 .numbered .grow}
+::: {.card}
+[Goodbye, World]{.h}
+
+Writing code by hand is giving way to higher layers of abstraction.
+
+[Sheon Han in Wired, Nov 2026: “Goodbye, World” ↗](https://www.wired.com/story/goodbye-world-the-end-of-programmers/){.ref}
+:::
+
+::: {.card}
+[Slop is real]{.h}
+
+It is only countered by its inverse: good work and good review, made with AI.
+:::
+
+::: {.card}
+[With and without]{.h}
+
+Students need chances to learn with AI, and chances to learn without it.
+:::
+
+::: {.card}
+[Adopt, to go deeper]{.h}
+
+We take up the tools so our time goes to the deep work: human connection and communication.
+:::
+::::
+
+## Slop, and its inverse
+
+:::: {.versus .grow}
+::: {.side .slop}
+[Slop]{.h}
+
+- Fluent
+- No sources
+- Nobody checked it
+- Nobody owns it
+
+[Cheap to make, costly to read]{.tag}
+:::
+
+::: {.side .inverse}
+[Its inverse]{.h}
+
+- Every claim tied to a source
+- A second pass audits the first
+- The workflow is disclosed
+- A person signs it
+
+[Cheap to check, hard to fake]{.tag}
+:::
+::::
+
+## How I try to work, and what I ask of students {background-color="#0E2A1A"}
+
+:::: {.ccc .grow}
+::: {.c}
+[Curiosity]{.h}
+
+Use the tools to ask bigger questions and build what you could not before, not just to finish sooner.
+:::
+
+::: {.c}
+[Critique]{.h}
+
+Fluent is not the same as correct. Interrogate the output, verify the claims, and own everything with your name on it.
+:::
+
+::: {.c}
+[Candor]{.h}
+
+Show the seams, not just the polish. Share prompts, dead ends and overrides, so others can challenge your reasoning and learn from your experiments.
+:::
+::::
+
+# Demos {.opener background-color="#0E2A1A"}
+
+::: {.big-n}
+2
+:::
+
+::: {.lead}
+Four things I built by directing agents.
+:::
+
+::: {.menu}
+1. A data symphony
+2. Ternary light: water clarity across the U.S.
+3. sonicray: an R package for GPU films
+4. CSU’s budget gap, source by source
+:::
+
+## {.bleed background-color="#000000"}
+
+```{=html}
+<video src="assets/data_symphony_1080p.mp4" poster="assets/symphony_poster.jpg" preload="metadata" controls playsinline></video>
+<p class="hint">Space: play / pause</p>
+```
+
+## Ternary light: what makes water clear or murky, across the U.S. {.embed}
+
+[matthewross07.github.io/light_partitioning ↗](https://matthewross07.github.io/light_partitioning/){.open}
+
+```{=html}
+<div class="frame"><p class="loading">Loading the live site. It needs a network connection.</p>
+<iframe data-src="https://matthewross07.github.io/light_partitioning/" data-preload title="Ternary partitioning of continental-scale water clarity"></iframe></div>
+```
+
+## sonicray
+
+:::: {.split .grow}
+::: {.stat}
+[30–50×]{.figure}
+
+[faster. One film went from roughly 50 minutes on the CPU to under two minutes on the Mac’s GPU.]{.lead}
+
+I set the goals and reviewed the results. Claude wrote most of the code, and the repository says so in an attribution file.
+
+[github.com/matthewross07/sonic_ray ↗](https://github.com/matthewross07/sonic_ray){.btn}
+:::
+
+::: {.media}
+```{=html}
+<img data-src="https://raw.githubusercontent.com/matthewross07/sonic_ray/main/docs/media/demo_synthetic.webp" alt="Sensors light up along an invented river valley and fire a firework for each sample">
+```
+
+The package’s built-in demo. Synthetic data: invented terrain, sensors and samples.
+:::
+::::
+
+::: {.source}
+Timing: the Cache la Poudre film, 1080p, 130 s, Apple M4 Pro; about 49–55 min before, about 65–100 s after. The earlier number measures my own CPU workflow, not a benchmark of rayrender.
+:::
+
+## CSU’s FY28 budget gap {.embed}
+
+```{=html}
+<nav class="tabs" aria-label="Page to show">
+  <button class="on" data-url="https://matthewross07.github.io/csu_budget_context/">The analysis</button>
+  <button data-url="https://matthewross07.github.io/csu_budget_context/sources.html#ledger">Every figure, sourced</button>
+  <button data-url="https://matthewross07.github.io/csu_budget_context/sources.html#corrections">What the audit changed</button>
+</nav>
+<a class="open" href="https://matthewross07.github.io/csu_budget_context/" target="_blank" rel="noopener">Open ↗</a>
+<div class="frame"><p class="loading">Loading the live site. It needs a network connection.</p>
+<iframe data-src="https://matthewross07.github.io/csu_budget_context/" data-preload title="CSU FY28 budget gap: scale and causes"></iframe></div>
+```
+
+# AI use at CSU {.opener background-color="#0E2A1A"}
+
+::: {.big-n}
+3
+:::
+
+::: {.lead}
+The data decides which tool you may use.
+:::
+
+::: {.source}
+From CSU and CSU System pages as they read on December 2, 2026. The rules are moving, so follow the links before you rely on a slide.
+:::
+
+## Four levels of data
+
+:::: {.levels .grow}
+::: {.lv .l1}
+[Level 1]{.k}
+
+[Public]{.h}
+
+[Low or no risk]{.risk}
+
+- Course catalogs
+- Press releases
+- Student directory information
+:::
+
+::: {.lv .l2}
+[Level 2]{.k}
+
+[Internal]{.h}
+
+[Moderate risk]{.risk}
+
+- Internal memos
+- Draft reports
+- Floor plans
+:::
+
+::: {.lv .l3}
+[Level 3]{.k}
+
+[Confidential]{.h}
+
+[Considerable risk]{.risk}
+
+- Student records (FERPA)
+- Personnel records
+- Donor information
+:::
+
+::: {.lv .l4}
+[Level 4]{.k}
+
+[Restricted]{.h}
+
+[Severe risk]{.risk}
+
+- Social Security numbers
+- Bank and card numbers
+- Controlled unclassified information
+:::
+::::
+
+::: {.source}
+Research data sit outside this scheme: the IRB, the OVPR and your sponsor govern them. Sources: [CSU System data classification levels](https://datagov.csusystem.edu/data-classification-levels/) · [CSU System AI data governance](https://ai.csusystem.edu/data-governance/)
+:::
+
+## Which tool, up to which level
+
+```{=html}
+<div class="tools grow">
+  <div class="trow head"><div></div><div>Level 1<small>Public</small></div><div>Level 2<small>Internal</small></div><div>Level 3<small>Confidential</small></div><div>Level 4<small>Restricted</small></div></div>
+  <div class="trow"><div class="tl"><b>Copilot Chat</b><span>with your CSU login</span></div><div class="tbar s3">up to Level 3</div></div>
+  <div class="trow"><div class="tl"><b>CSU-GPT</b><span>and agents on Nebula One</span></div><div class="tbar s3">up to Level 3</div></div>
+  <div class="trow"><div class="tl"><b>CSU AI API Gateway</b><span>OpenAI and Claude models</span></div><div class="tbar s3">up to Level 3, for the API calls</div></div>
+  <div class="trow"><div class="tl"><b>Gemini, Gemini Notebook</b><span>with a rams.colostate.edu account</span></div><div class="tbar s2">up to Level 2</div></div>
+  <div class="trow"><div class="tl"><b>ChatGPT, Claude.ai</b><span>and other consumer tools</span></div><div class="tbar s1">public only</div></div>
+  <div class="trow"><div class="tl"><b>Local open models</b><span>Ollama, LM Studio</span></div><div class="tbar s0">not reviewed</div></div>
+  <div class="none"><span>No AI tools</span></div>
+</div>
+```
+
+::: {.source}
+At Level 3, turn web search off. Approval of a tool does not grant access to the data. Source: [ai.colostate.edu, “Which AI Tool Should I Use?”](https://ai.colostate.edu/tools/help-me-choose/)
+:::
+
+## When FERPA comes into play
+
+:::: {.cards .c3 .grow}
+::: {.card}
+[What counts]{.h}
+
+Any record CSU keeps about a student: names and emails, grades, rosters, exams and papers, student employment.
+:::
+
+::: {.card .accent}
+[Where it can go]{.h}
+
+Only a tool approved for Level 3, such as Copilot Chat with your CSU login or CSU-GPT, and only for a use FERPA already allows.
+:::
+
+::: {.card}
+[Where it cannot]{.h}
+
+Any consumer tool. Turning off training in the settings does not change that.
+:::
+::::
+
+::: {.source}
+If the task does not need names, take them out first. Sources: [AI @ CSU FAQ](https://ai.colostate.edu/resources/faq/) · [CSU System AI data governance](https://ai.csusystem.edu/data-governance/) · [Registrar’s FERPA guide](https://registrar.colostate.edu/staff-faculty-advisor-resources/ferpa-guide-for-faculty-and-staff/)
+:::
+
+## Open-source models and consumer tools
+
+:::: {.cards .c3 .grow}
+::: {.card}
+[Consumer tools]{.h}
+
+ChatGPT, Claude.ai, personal Gemini. Public information only. Level 2 needs your unit data steward’s approval.
+:::
+
+::: {.card}
+[Open models on your own machine]{.h}
+
+Prompts can stay on your device, but CSU has not reviewed or supported them for confidential data. Check the model, its settings and the computer first.
+:::
+
+::: {.card}
+[Research data]{.h}
+
+Outside the four levels. The IRB protocol, the sponsor’s terms and the OVPR decide what AI may touch.
+:::
+::::
+
+::: {.source}
+Good uses today: public data, published literature, open code. Sources: [ai.colostate.edu/tools](https://ai.colostate.edu/tools/) · [tool chooser, “Locally Hosted LLMs”](https://ai.colostate.edu/tools/help-me-choose/) · [CSU System AI governance guidelines](https://datagov.csusystem.edu/ai-governance-guidelines/)
+:::
+
+## The API gateway: agents inside CSU’s tenant
+
+:::: {.cards .c2 .numbered .grow}
+::: {.card}
+[One key, many models]{.h}
+
+OpenAI and Claude models, hosted in CSU’s Azure tenant.
+:::
+
+::: {.card}
+[Covered]{.h}
+
+Calls fall under CSU’s agreement with Microsoft. Your content does not train models.
+:::
+
+::: {.card}
+[Capped]{.h}
+
+A hard monthly dollar cap that you set, billed to your Kuali account.
+:::
+
+::: {.card}
+[One catch]{.h}
+
+Approval covers the API calls. An application that sends Level 3 data needs its own security review.
+:::
+::::
+
+::: {.source}
+Source: [ai.colostate.edu tool chooser, “CSU AI API Gateway”](https://ai.colostate.edu/tools/help-me-choose/), which says you can point a tool such as Claude Code at it.
+:::
+
+## Claude Code, running through the gateway
+
+```{=html}
+<div class="shots s2 grow">
+  <figure class="shot">
+    <img src="assets/gateway-portal.png" alt="The CSU AI API Gateway portal showing a key, its monthly cap and usage">
+    <div class="ph"><b>Screenshot: the gateway portal</b><span>Your key’s name, its monthly cap and usage so far. Crop or blur the key itself.</span><code>Save as assets/gateway-portal.png</code></div>
+  </figure>
+  <figure class="shot">
+    <img src="assets/gateway-claude-code.png" alt="Claude Code in a terminal with its status showing the CSU gateway as the API endpoint">
+    <div class="ph"><b>Screenshot: Claude Code on the gateway</b><span>A session with /status open, so the gateway address shows as the API base URL.</span><code>Save as assets/gateway-claude-code.png</code></div>
+  </figure>
+</div>
+```
+
+::: {.source}
+The same agent as in the demos, with the model calls staying inside CSU’s tenant.
+:::
+
+## The rules are still being written
+
+:::: {.timeline .grow}
+::: {.t}
+[August 2026]{.when}
+
+[Draft syllabus statements]{.h}
+
+Three tiers: AI prohibited, permitted with disclosure, or expected and assessed. Plus draft guidance for heads and chairs.
+:::
+
+::: {.t}
+[October 2026 to January 2027]{.when}
+
+[Task force, phase 1]{.h}
+
+The Presidential AI Strategy Task Force drafts an institutional philosophy.
+:::
+
+::: {.t}
+[February to May 2027]{.when}
+
+[Task force, phase 2]{.h}
+
+Governance, incentives and an implementation plan.
+:::
+::::
+
+::: {.source}
+Warner holds two seats on the Provost’s AI Working Group. Sources: [syllabus language](https://ai.colostate.edu/teaching/syllabus-language/) · [task force](https://ai.colostate.edu/about/governance/presidential-ai-strategy-task-force/) · [working group](https://ai.colostate.edu/about/governance/provosts-ai-working-group/)
+:::
+
+## A small CSU-GPT bot as a PSM adviser {.live background-color="#0E2A1A"}
+
+::: {.eyebrow}
+Live demo
+:::
+
+## IR dashboards {.live background-color="#0E2A1A"}
+
+::: {.eyebrow}
+Live demo
+:::
+
+# Next steps {.opener background-color="#0E2A1A"}
+
+::: {.big-n}
+4
+:::
+
+::: {.lead}
+Next semester, I am available to help.
+:::
+
+## What I can do with your unit
+
+:::: {.cards .c3 .grow}
+::: {.card}
+[On-ramp]{.h}
+
+Get you and your people set up on tools that comply with CSU’s AI policy, matched to the data you handle.
+:::
+
+::: {.card}
+[Build]{.h}
+
+AI-aided pipelines that make our jobs easier and our work better.
+:::
+
+::: {.card .accent}
+[Start here]{.h}
+
+Bring one recurring task that eats your unit’s time. We will see how far an agent gets.
+:::
+::::
+
+::: {.source}
+matt.ross@colostate.edu
+:::
+
+# Resources: watch {.plain track="Resources"}
+
+::: {.links .grow}
+- [Large Language Models explained briefly](https://www.youtube.com/watch?v=LPZh9BOjkQs) [3Blue1Brown · 8 min · how the models work]{.m}
+- [AI Agents, Clearly Explained](https://www.youtube.com/watch?v=FwOTs4UxQS4) [Jeff Su · 10 min · what “agentic” means]{.m}
+- [AI Model vs Agentic Harness](https://www.youtube.com/watch?v=ZELPNFXJ4_o) [IBM Technology · 8 min · why the harness matters as much as the model]{.m}
+- [What are skills?](https://www.youtube.com/watch?v=bjdBVZa66oU) [Claude · 3 min · SKILL.md files, in plain language]{.m}
+- [What is MCP?](https://www.youtube.com/watch?v=eur8dUO9mvE) [IBM Technology · 4 min · how agents connect to data and tools]{.m}
+- [There’s never been a better time to go into math](https://www.youtube.com/watch?v=LKrwhjOI8Nc) [3Blue1Brown · 41 min · AI in mathematics, and what it means for students]{.m}
+- [Mathematics in the Age of AI](https://www.youtube.com/watch?v=M0--ZH1lOzg) [Terence Tao, ICM 2026 · 51 min · a sober survey from the field AI reached first]{.m}
+:::
+
+## Resources: read and track
+
+::: {.links .grow}
+- [Artificial Analysis: model leaderboard](https://artificialanalysis.ai/leaderboards/models) [Independent scores for intelligence, cost and speed. A composite: it may not match your use.]{.m}
+- [Artificial Analysis: Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents) [Scores the agent (harness plus model), including one model across several harnesses]{.m}
+- [METR: task time horizons](https://metr.org/time-horizons/) [How long a task agents can finish. Read with [this explainer](https://www.technologyreview.com/2026/02/05/1132254/this-is-the-most-misunderstood-graph-in-ai/).]{.m}
+- [Agent Skills, the open standard](https://agentskills.io/home) [A skill is a folder with a SKILL.md the agent loads when it needs it]{.m}
+- [Which AI to use to do stuff](https://www.oneusefulthing.org/p/an-opinionated-guide-to-which-ai-b22) [Ethan Mollick, July 2026 · the best overview for non-programmers]{.m}
+- [AI agents are “aeroplanes for the mind”](https://www.nature.com/articles/d41586-026-00665-y) [Dashun Wang, Nature, March 2026 · keeping the scientist as pilot in command]{.m}
+- [Goodbye, World: The End of Programmers](https://www.wired.com/story/goodbye-world-the-end-of-programmers/) [Sheon Han, Wired, Nov 2026]{.m}
+- [Which AI Tool Should I Use?](https://ai.colostate.edu/tools/help-me-choose/) [CSU’s own tool chooser, with data levels]{.m}
+:::
+
+# Curiosity.<br>Critique.<br>Candor. {.untracked .close background-color="#0E2A1A"}
+
+::: {.lead}
+Questions, and the things you would like an agent to take off your plate.
+:::
+
+::: {.byline}
+Matt Ross · matt.ross@colostate.edu
+:::
